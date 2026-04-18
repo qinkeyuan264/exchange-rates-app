@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# PyInstaller / 本地构建产物（源码保留，不提交生成物）
+build/
+dist/
+*.exe
+
+# 日志与临时
+*.log
+*.tmp
+
+# OS / 编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store

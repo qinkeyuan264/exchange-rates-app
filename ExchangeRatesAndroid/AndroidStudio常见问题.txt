@@ -1,0 +1,33 @@
+【Build / 生成 APK 是灰色的】
+原因：Gradle 同步失败时，菜单里的编译项会全部灰掉。
+
+请按顺序做：
+
+1) 确认打开的是「工程根目录」
+   必须用 Android Studio 打开这一层文件夹（里面有 settings.gradle.kts、app 文件夹）：
+   ...\应用1\ExchangeRatesAndroid
+   不要只打开上一级「应用1」。
+
+2) 已在本目录的 gradle.properties 里加入：
+   android.overridePathCheck=true
+   改完后：File → Sync Project with Gradle Files（同步 Gradle）。
+
+3) 若同步仍报「路径含非 ASCII / 请移动工程」：
+   最稳妥：把整个 ExchangeRatesAndroid 文件夹复制到纯英文路径，例如：
+   C:\dev\ExchangeRatesAndroid
+   再用 Android Studio 打开新路径里的工程，重新同步。
+
+4) 同步成功后（底部无红色错误）：
+   Build → Generate App Bundles or APKs → Generate APKs
+   或右侧 Gradle → app → Tasks → build → 双击 assembleDebug
+
+5) APK 位置：
+   app\build\outputs\apk\debug\app-debug.apk
+
+【Sync 显示 cancelled / Generate APK 点了没反应】
+- cancelled：多半是同步被中断（误点停止、网络断、或第一次下载 Gradle 太慢）。请再点一次
+  File → Sync Project with Gradle Files，不要点停止，等到底（可能要几分钟）。
+- 菜单亮了但没反应：先 Build → Make Project（或 Ctrl+F9），再等 1～2 分钟；或看是否弹窗被挡在其它窗口后面（Alt+Tab）。
+- 更可靠：右侧 Gradle 面板 → ExchangeRatesTrial → app → Tasks → build → 双击 assembleDebug，
+  看底部 Build 输出是成功还是红字报错。
+- Settings → Build → Gradle：关闭「Offline work」离线模式；Gradle JDK 选 17。
